@@ -47,7 +47,7 @@ def create_plot_and_save_to_file(mode: str, data: List[Union[go.Mesh3d, go.Scatt
    
     #voglio che faccia anche la figura e basta    
     plot_filename = f"{mode}.html"
-    logger.debug(f"Creating plot and savint to file {plot_filename}")
+    logger.debug(f"Creating plot and saving to file {plot_filename}")
     
 
     fig=go.Figure(data=data, layout=layout)
@@ -66,8 +66,8 @@ def create_plot_and_save_to_file(mode: str, data: List[Union[go.Mesh3d, go.Scatt
     a=int(len(fig.data)/10)
     fig.update_layout(showlegend=False, hovermode=False, annotations=[],title=None)
     figs=[]
-    for i, step in enumerate(tqdm(steps, desc="Generazione GIF")):
-        # Copia intera della figura
+    for i, step in enumerate(tqdm(steps, desc="GIF")):
+       
         for k in range(len(fig.data)):
             fig.data[k].visible=False
         for j in range(10):        
@@ -81,45 +81,20 @@ def create_plot_and_save_to_file(mode: str, data: List[Union[go.Mesh3d, go.Scatt
     with ProcessPoolExecutor() as executor:
         futures = [executor.submit(render_frame,fig) for fig in figs]
         images=[]
-        #img_bytes = to_image(fig, format="png", width=width, height=height, scale=1.)
-        #    img_bytes = kaleido_scope.transform(fig, format="png",width=width, height=height, scale=1.)
-        
-        #img = Image.open(BytesIO(img_bytes)).convert("RGB")
-        #img = img.resize((800, 600), resample=Image.BOX)
+       
         for f in tqdm(futures, desc="Rendering frames"):
             images.append(f.result())
         
         
 
-    # Salva GIF
+    # Save GIF
     imageio.mimsave(gif_name, images, duration=duration)
-    print(f"✅ GIF salvata come {gif_name}")
+    print(f"✅ GIF saved as {gif_name}")
     
     
-   # except:
-   #     print('non so perché dà errore')
-   #     continue
-    
-    
-    """
-    fig.update_layout(scene_camera=dict(
-    eye=dict(x=1.5, y=-1.5, z=1.5)  # z alto per altezza, x e y spostati per inclinazione
-    ))
-    """    
    
     
-    """
-    po.plot(fig, filename=plot_filename)
     
-       
-    #fig.show()
-    
-    fig = go.Figure(data=data, layout=layout)
-    """ 
-
-    #fig.write_image(f"images\\"+nome+".png", height=300, width=400, scale=0.5)
-    #im = Image.open(f"images\\"+nome+"_p.png")
-    #im.show()
     
     
    

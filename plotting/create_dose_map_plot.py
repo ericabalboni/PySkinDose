@@ -135,6 +135,9 @@ def create_dose_map_plot(patient: Phantom, settings: PyskindoseSettings, dose_ma
     
     fig["layout"]["scene"]["camera"] = dict(eye=dict(x=0, y=-3.5, z=0))
     fig.write_image(nome+".png")
+    fig.update_layout(
+        title="NOT FOR CLINICAL USE"
+    )
     from tqdm import tqdm as pbar
 
     # create static dose map plots

@@ -14,11 +14,16 @@ from pyskindose.main import  _parse_settings_to_settings_class
 from pyskindose.analyze_data import analyze_data
 import csv
 from numpy import array, shape, repeat, sign
-from tkinter import filedialog
+from tkinter import filedialog, messagebox
 import plotly.io as pio
 pio.renderers.default = "browser"
 import pydicom
 import json
+
+messagebox.showwarning(
+    "Warning",
+    "NOT FOR CLINICAL USE"
+)
 
 """
 RDSR IMPORT
